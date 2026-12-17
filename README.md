@@ -21,7 +21,7 @@ A small native macOS app for finding out where your disk space went and clearing
 - **% of Parent** bar, file counts and modification dates
 - Sort by name, size, file count or date (applies at every level of the tree)
 - Right-click any item: **Reveal in Finder**, **Open**, **Copy Path**, **Move to Trash**, **Delete Permanently**
-- Totals update instantly after a delete, without rescanning
+- Deleting from this tab (right-click → **Move to Trash** or **Delete Permanently**) updates the totals instantly, without rescanning. Changes made anywhere else, such as deleting in Finder or in the Cache Cleaner or Large Files tabs, only show up after you click **Scan** again
 - iCloud Drive is skipped by default (it's slow to scan); check **Include iCloud Drive** to add it
 - Doesn't cross into other mounted volumes, so scanning `/` won't double count
 
