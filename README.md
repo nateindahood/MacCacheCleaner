@@ -1,5 +1,15 @@
 # MacCacheCleaner
 
+> ### 🤖 Built with AI, by a person with a real problem
+> I'm not a programmer. I built this project mostly with AI coding tools (mainly Anthropic's
+> Claude) because **I wanted a simple way to see where my Mac's disk space went and clear it out**. It isn't "AI slop": it exists because I ran into
+> this problem myself and wanted it fixed.
+>
+> I'm releasing it for free under the [MIT License](LICENSE) to give back to the community, in
+> case it helps others who run into the same problem. Contributions from both humans and AI are
+> welcome. Because most of the code was written with AI, please keep that in mind when you
+> use it, review it, or report a problem.
+
 A small native macOS app for finding out where your disk space went and clearing it out.
 
 <img src="Resources/AppIcon-1024.png" alt="MacCacheCleaner icon" width="128">
