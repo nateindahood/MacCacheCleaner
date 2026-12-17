@@ -182,6 +182,14 @@ class DiskUsageViewModel: ObservableObject {
     }
 
     private static func sortTree(_ node: FileNode, by column: DiskUsageSortColumn, ascending: Bool) {
+        sortChildren(of: node, by: column, ascending: ascending)
+        for child in node.children where !child.children.isEmpty {
+            sortTree(child, by: column, ascending: ascending)
+        }
+    }
+
+    // Sorts one folder's direct children only
+    private static func sortChildren(of node: FileNode, by column: DiskUsageSortColumn, ascending: Bool) {
         func isAscending(_ a: FileNode, _ b: FileNode) -> Bool {
             switch column {
             case .name: return a.name.localizedStandardCompare(b.name) == .orderedAscending
@@ -191,9 +199,6 @@ class DiskUsageViewModel: ObservableObject {
             }
         }
         node.children.sort { ascending ? isAscending($0, $1) : isAscending($1, $0) }
-        for child in node.children where !child.children.isEmpty {
-            sortTree(child, by: column, ascending: ascending)
-        }
     }
 
     func remove(_ node: FileNode, permanently: Bool) {
@@ -212,7 +217,9 @@ class DiskUsageViewModel: ObservableObject {
         }
     }
 
-    // Removes a deleted node from the tree and subtracts its totals from every ancestor
+    // Removes a deleted node from the tree and subtracts its totals from every ancestor.
+    // Each ancestor's own size changed, so the folder holding it is re-sorted too; every
+    // other folder keeps its order, which avoids re-sorting a tree of millions of files.
     private func detach(_ node: FileNode) {
         guard let parent = node.parent else { return }
         parent.children.removeAll { $0 === node }
@@ -221,6 +228,12 @@ class DiskUsageViewModel: ObservableObject {
             current.size -= node.size
             current.fileCount -= node.fileCount
             ancestor = current.parent
+        }
+        // The deleted item's own folder only lost an entry, so its order holds; start one level up
+        var folder: FileNode? = parent.parent
+        while let current = folder {
+            Self.sortChildren(of: current, by: sortColumn, ascending: sortAscending)
+            folder = current.parent
         }
         objectWillChange.send()
     }
